@@ -1,4 +1,5 @@
 [Projekt Lombok Overview](https://projectlombok.org/features/index.html)
+Neni treba generovat metody, ktere vypadaji vsude stejne.
 
 Priklad entity:
 
