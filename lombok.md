@@ -1,20 +1,20 @@
 [Projekt Lombok Overview](https://projectlombok.org/features/index.html)
-Neni treba generovat metody, ktere vypadaji vsude stejne.
+No need for method generating, if they look the same everywhere.
 
-Priklad entity:
+Entity example:
 
     //lombok
-    //vytvareni
+    //creation
     @NoArgsConstructor
     @RequiredArgsConstructor
     @AllArgsConstructor
     @Builder
-    //gettery settery
+    //getters setters
     @Getter
     @Setter
-    //dalsi
+    //more
     @EqualsAndHashCode(of = {"firstName", "lastName"})
-    //@EqualsAndHashCode(exclude = {"id", "flights"}) // druha moznost
+    //@EqualsAndHashCode(exclude = {"id", "flights"}) // second option
 
     @Entity
     public class Steward {
@@ -24,18 +24,18 @@ Priklad entity:
         private Long id;
 
         @NotNull
-        @lombok.NonNull // builder a konstruktory konrtoluji nullabilitu
+        @lombok.NonNull // builder and constructors check for null
         private String firstName;
 
         @NotNull
-        @lombok.NonNull // builder a konstruktory konrtoluji nullabilitu
+        @lombok.NonNull // builder and constructors check for null
         private String lastName;
 
         @ManyToMany
-        @lombok.Singular() // builder obsahuje metodu na pridani do kolekce
+        @lombok.Singular() // builder contains method for adding into collection
         private Set<Flight> flights = new HashSet<Flight>();
 
-        // tohle bohuzel lombok neumi
+        // unfortunately, this lombok can't do
         public void addFlight(Flight flight) {
             this.flights.add(flight);
         }
@@ -46,11 +46,11 @@ Priklad entity:
 
     }
 
-Priklad pouziti
+Usage example
 
     public static void main(String[] args) {
 
-        // vyuziti builderu
+        // usage of builder
         Steward steward = Steward.builder()
                 .id(0L)
                 .firstName("Jan")
@@ -58,14 +58,14 @@ Priklad pouziti
                 .flight(new Flight())
                 .build();
 
-        Steward anotherSteward = new Steward(1L, "Jan", "Novak", Collections.<Flight>emptySet());
+        Steward anotherSteward = new Steward(1L, "John", "Doe", Collections.<Flight>emptySet());
 
         if (steward.equals(anotherSteward)) {
-            System.out.println("Objekty jsou si businesslogicky rovny");
+            System.out.println("Objects are business-logical equal");
         }
 
         if (steward.hashCode() == anotherSteward.hashCode()) {
-            System.out.println("a produkuji stejny hashcode");
+            System.out.println("and produces same hashcode");
         }
 
     }
