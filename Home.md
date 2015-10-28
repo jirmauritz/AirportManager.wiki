@@ -5,7 +5,6 @@ Create an information system managing flight records at an airport. The system s
 ### Used technologies
 
 * Java EE v.7
-* lombok, IDE plugin generating some basic methods - [related wiki page](lombok)
 
 ### Project modelling
 
