@@ -9,7 +9,7 @@ Create an information system managing flight records at an airport. The system s
 ### Project modelling
 
 #### Class diagram
-![Class diagram](http://i.imgur.com/zMK1fMB.png)
+![Class diagram](https://drive.google.com/file/d/0B6vOVpe8_n-VZ2M1aEpRajVXcjg/view?usp=sharing)
 
 #### Use case
 ![Use case](http://i.imgur.com/QgmphN9.png)
