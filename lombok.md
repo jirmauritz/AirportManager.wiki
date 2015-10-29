@@ -1,3 +1,5 @@
+### Decided not to use lombok
+
 [Projekt Lombok Overview](https://projectlombok.org/features/index.html)
 No need for method generating, if they look the same everywhere.
 
