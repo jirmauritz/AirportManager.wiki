@@ -1,4 +1,4 @@
-### Decided not to use lombok
+_Decided not to use lombok_
 
 [Projekt Lombok Overview](https://projectlombok.org/features/index.html)
 No need for method generating, if they look the same everywhere.
